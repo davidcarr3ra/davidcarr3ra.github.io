@@ -1,7 +1,6 @@
 import {
   Component,
   lazy,
-  useCallback,
   Suspense,
   useEffect,
   useLayoutEffect,
@@ -10,7 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import './App.css';
-import { VIDEOS, VIEWS } from './content.js';
+import { VIDEO_CREDIT, VIDEOS, VIEWS } from './content.js';
 import { TypedView, useTypeOnce, useTypewriter } from './Typewriter.jsx';
 import {
   PHONE_MAX_WIDTH,
@@ -197,35 +196,43 @@ function TypedName({ ready }) {
   );
 }
 
-// A recording from the Music view, played on the page where the sphere sits
-// (the sphere fades out while one is open; see .scene.is-away). Esc or Close
-// dismisses it, and so does clicking its line again. The file only starts
-// loading once this mounts.
-function Stage({ id, onClose }) {
+// A recording from the Music view, played over the page in a modal <dialog>
+// (which brings Esc-to-close and focus handling); a click on the backdrop
+// closes it too. The file only starts loading once this mounts.
+function VideoPlayer({ id, onClose }) {
+  const dialog = useRef(null);
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    if (!dialog.current.open) dialog.current.showModal();
+  }, []);
+  const { label } = VIDEOS[id];
   return (
-    <div className="stage">
+    <dialog
+      ref={dialog}
+      className="player"
+      aria-label={label}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <figure>
         <video
-          key={id}
           src={`/videos/${id}.mp4`}
           poster={`/videos/${id}.jpg`}
-          aria-label={VIDEOS[id].label}
           controls
           autoPlay
           playsInline
         />
         <figcaption>
+          <span>
+            {label} <span className="muted">— {VIDEO_CREDIT}</span>
+          </span>
           <button type="button" onClick={onClose}>
             Close
           </button>
         </figcaption>
       </figure>
-    </div>
+    </dialog>
   );
 }
 
@@ -244,14 +251,12 @@ export default function App() {
   const tuneVersion = useSyncExternalStore(subscribeTune, getTuneVersion); // re-render on tuning
   const panel = useRef(null);
   const sphereTop = useSphereTop(panel, typed.view, isPhone, tuneVersion);
-  const [playing, setPlaying] = useState(null); // a VIDEOS key while a recording is open
-  useEffect(() => setPlaying(null), [view]); // leaving the view closes it
-  const stop = useCallback(() => setPlaying(null), []);
-  const toggle = useCallback((id) => setPlaying((now) => (now === id ? null : id)), []);
+  const [playing, setPlaying] = useState(null); // a VIDEOS key while the player is open
+  useEffect(() => setPlaying(null), [view]); // leaving the view (back button) closes it
 
   return (
     <>
-      <div className={playing ? 'scene is-away' : 'scene'} aria-hidden="true">
+      <div className="scene" aria-hidden="true">
         <SceneBoundary>
           <Suspense fallback={null}>
             <Scene lowered={Boolean(view)} loweredCenter={sphereTop + loweredRadius(isPhone)} />
@@ -297,13 +302,11 @@ export default function App() {
               <TypedView view={typed.view} chars={Infinity} caret={false} />
             </div>
             <div className="panel-text">
-              <TypedView {...typed} onPlay={toggle} />
+              <TypedView {...typed} onPlay={setPlaying} />
             </div>
           </main>
           <div className="spacer" style={{ flexGrow: 1 - tune.textBias }} />
         </div>
-
-        {playing && <Stage id={playing} onClose={stop} />}
 
         <footer className="bottom">
           {SOCIALS.map(({ label, href }) => (
@@ -313,6 +316,8 @@ export default function App() {
           ))}
         </footer>
       </div>
+
+      {playing && <VideoPlayer key={playing} id={playing} onClose={() => setPlaying(null)} />}
 
       {DevTuner && (
         <Suspense fallback={null}>

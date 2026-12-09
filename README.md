@@ -42,11 +42,10 @@ top types itself in the same way on page load (`TypedName` in `App.jsx`); its
 speed and delay are `nameCps` / `nameDelay` in `TUNE_DEFAULTS`, with sliders and
 a Replay button in the dev panel.
 
-The Music view lists two guitar recordings. Clicking one fades the sphere out
-and plays the video in its place (`Stage` in `App.jsx`, `.stage` in `App.css`);
-Esc, Close, or clicking the line again brings the sphere back. The files are
+The Music view lists two guitar recordings. Each title opens its video in a
+modal player over the page (`VideoPlayer` in `App.jsx`); the files are
 self-hosted in `public/videos/` (`<key>.mp4` plus a `<key>.jpg` poster, 720p
-H.264) and listed in `VIDEOS` in `content.js`. Nothing is fetched until a line
+H.264) and listed in `VIDEOS` in `content.js`. Nothing is fetched until a title
 is clicked.
 
 The sphere is ~14k points spread uniformly over a sphere's surface. It uses

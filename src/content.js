@@ -1,8 +1,8 @@
 // Copy for each view, as plain data so the typewriter (Typewriter.jsx) can type
 // and delete it character by character. A view is a list of blocks; each block
 // is a paragraph ('p') or list item ('li') made of text parts; a part can be
-// muted, a link (href, optionally muted), or a video (a VIDEOS key; plays it in
-// the sphere's place).
+// muted, a link (href, optionally muted), or a video (a VIDEOS key; opens the
+// player overlay).
 
 const BOOKS = [
   ['Antifragile', 'Nassim Taleb'],
@@ -15,7 +15,7 @@ const BOOKS = [
 ];
 
 // Self-hosted recordings: public/videos/<key>.mp4 with a <key>.jpg poster,
-// played in the sphere's place (Stage in App.jsx). `source` is the performance
+// played in the overlay (VideoPlayer in App.jsx). `source` is the performance
 // the solo was transcribed from.
 export const VIDEOS = {
   'jazzy-minor': {
@@ -27,6 +27,8 @@ export const VIDEOS = {
     source: 'https://www.youtube.com/watch?v=9lJZn8_hAJI&t=208s',
   },
 };
+// shown after the label in the player
+export const VIDEO_CREDIT = 'Synyster Gates, transcribed by ear. 2019.';
 
 export const VIEWS = {
   about: [

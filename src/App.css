@@ -204,9 +204,17 @@ a:focus-visible {
   text-decoration-thickness: 1px;
   transition: text-decoration-color 0.2s ease;
 }
+/* a secondary link (the Music view's "original"): grey, so it sits behind the
+   main link on its line */
+.panel a.muted {
+  text-decoration-color: color-mix(in srgb, var(--muted) 35%, transparent);
+}
 @media (hover: hover) {
   .panel a:hover {
     text-decoration-color: var(--fg);
+  }
+  .panel a.muted:hover {
+    text-decoration-color: var(--muted);
   }
 }
 

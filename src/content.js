@@ -1,7 +1,8 @@
 // Copy for each view, as plain data so the typewriter (Typewriter.jsx) can type
 // and delete it character by character. A view is a list of blocks; each block
 // is a paragraph ('p') or list item ('li') made of text parts; a part can be
-// muted, a link (href), or a video (a VIDEOS key; opens the player overlay).
+// muted, a link (href, optionally muted), or a video (a VIDEOS key; opens the
+// player overlay).
 
 const BOOKS = [
   ['Antifragile', 'Nassim Taleb'],
@@ -72,7 +73,7 @@ export const VIEWS = {
       parts: [
         { text: label, video },
         { text: ' · ', muted: true },
-        { text: 'original', href: source },
+        { text: 'original', href: source, muted: true },
       ],
     })),
   ],

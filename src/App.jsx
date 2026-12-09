@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import './App.css';
-import { VIDEOS, VIEWS } from './content.js';
+import { VIDEO_CREDIT, VIDEOS, VIEWS } from './content.js';
 import { TypedView, useTypeOnce, useTypewriter } from './Typewriter.jsx';
 import {
   PHONE_MAX_WIDTH,
@@ -204,12 +204,12 @@ function VideoPlayer({ id, onClose }) {
   useEffect(() => {
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
-  const { title, caption } = VIDEOS[id];
+  const { label } = VIDEOS[id];
   return (
     <dialog
       ref={dialog}
       className="player"
-      aria-label={title}
+      aria-label={label}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -225,7 +225,7 @@ function VideoPlayer({ id, onClose }) {
         />
         <figcaption>
           <span>
-            {title} <span className="muted">— {caption}</span>
+            {label} <span className="muted">— {VIDEO_CREDIT}</span>
           </span>
           <button type="button" onClick={onClose}>
             Close

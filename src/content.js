@@ -18,21 +18,16 @@ const BOOKS = [
 // the solo was transcribed from.
 export const VIDEOS = {
   'jazzy-minor': {
-    title: 'Jazzy Minor',
-    caption: 'A Synyster Gates solo over “Minor Swing”, transcribed by ear. 2019.',
+    label: 'Gypsy jazz solo over “Minor Swing”',
     source: 'https://www.youtube.com/watch?v=GhhdhqH1aLE',
   },
   'timeless-melody': {
-    title: 'Timeless Melody',
-    caption: 'A Synyster Gates solo, transcribed by ear. 2019.',
+    label: 'Melodic solo over a clean rhythm part',
     source: 'https://www.youtube.com/watch?v=9lJZn8_hAJI&t=208s',
   },
 };
-
-const MUSIC = [
-  ['jazzy-minor', ' — gypsy jazz over “Minor Swing” · '],
-  ['timeless-melody', ' — an electric lead over clean rhythm · '],
-];
+// shown after the label in the player
+export const VIDEO_CREDIT = 'Synyster Gates, transcribed by ear. 2019.';
 
 export const VIEWS = {
   about: [
@@ -60,22 +55,24 @@ export const VIEWS = {
     { type: 'p', parts: [{ text: 'Currently working on something new.' }] },
   ],
   music: [
+    { type: 'p', parts: [{ text: 'Music has been a constant since I was a kid.' }] },
     {
       type: 'p',
       parts: [
         {
           text:
-            'Two solos Synyster Gates played once, while teaching, and never released. ' +
-            'There were no tabs for either, so I transcribed them by ear. Recorded in 2019.',
+            'Below are two recordings from 2019. They are covers of two solos Synyster Gates ' +
+            'played once while teaching. There were no tabs for either, so I transcribed ' +
+            'them by ear.',
         },
       ],
     },
-    ...MUSIC.map(([video, note]) => ({
+    ...Object.entries(VIDEOS).map(([video, { label, source }]) => ({
       type: 'li',
       parts: [
-        { text: VIDEOS[video].title, video },
-        { text: note, muted: true },
-        { text: 'original', href: VIDEOS[video].source },
+        { text: label, video },
+        { text: ' · ', muted: true },
+        { text: 'original', href: source },
       ],
     })),
   ],

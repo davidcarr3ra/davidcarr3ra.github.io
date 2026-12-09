@@ -76,6 +76,12 @@ a:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 0;
+  transition: opacity 0.5s ease;
+}
+/* a Music recording is playing where the sphere sits */
+.scene.is-away {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---- overlay ---- */
@@ -218,48 +224,61 @@ a:focus-visible {
   }
 }
 
-/* ---- video player (Music view): the recording over a veil of the page colour,
-   so the sphere stays faintly visible behind it ---- */
-.player {
-  margin: auto;
-  width: min(960px, 100vw - 2 * var(--inset-x));
-  max-width: none;
-  max-height: none;
-  border: 0;
-  background: none;
-  color: inherit;
-  overflow: visible;
+/* ---- a Music recording, in the sphere's place: the box runs from the lowered
+   sphere's top edge down to the socials, and the video is as large as fits in
+   it (container units), up to 720px wide ---- */
+.stage {
+  position: absolute;
+  top: calc(var(--sphere-top) * 100%);
+  bottom: calc(var(--inset-y) + 1.55em + var(--gap-y));
+  left: var(--inset-x);
+  right: var(--inset-x);
+  container-type: size;
+  display: grid;
+  place-items: center;
+  animation: stage-in 0.5s ease both;
 }
-.player::backdrop {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(6px);
+.stage figure {
+  --caption: 30px;
+  width: min(720px, 100cqw, (100cqh - var(--caption)) * 16 / 9);
+  pointer-events: auto;
 }
-.player video {
+.stage video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: calc(100dvh - 2 * var(--inset-y) - 60px);
   background: #000;
 }
-.player figcaption {
+.stage figcaption {
+  height: var(--caption);
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  margin-top: 10px;
+  justify-content: flex-end;
+  align-items: flex-end;
 }
-.player button {
+.stage button {
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
   background: none;
   border: 0;
   cursor: pointer;
-  flex-shrink: 0;
 }
-.player button:focus-visible {
+.stage button:focus-visible {
   outline: 1px solid var(--fg);
   outline-offset: 3px;
+}
+@keyframes stage-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+  .scene {
+    transition: none;
+  }
 }
 
 .bottom {

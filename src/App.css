@@ -210,6 +210,50 @@ a:focus-visible {
   }
 }
 
+/* ---- video player (Music view): the recording over a veil of the page colour,
+   so the sphere stays faintly visible behind it ---- */
+.player {
+  margin: auto;
+  width: min(960px, 100vw - 2 * var(--inset-x));
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+}
+.player::backdrop {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(6px);
+}
+.player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 2 * var(--inset-y) - 60px);
+  background: #000;
+}
+.player figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 10px;
+}
+.player button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.player button:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 3px;
+}
+
 .bottom {
   margin-top: auto;
   display: flex;

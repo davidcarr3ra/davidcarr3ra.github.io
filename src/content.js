@@ -1,7 +1,7 @@
 // Copy for each view, as plain data so the typewriter (Typewriter.jsx) can type
 // and delete it character by character. A view is a list of blocks; each block
 // is a paragraph ('p') or list item ('li') made of text parts; a part can be
-// muted or a link (href).
+// muted, a link (href), or a video (a VIDEOS key; opens the player overlay).
 
 const BOOKS = [
   ['Antifragile', 'Nassim Taleb'],
@@ -11,6 +11,27 @@ const BOOKS = [
   ['Deep Work', 'Cal Newport'],
   ['The Alchemist', 'Paulo Coelho'],
   ['Steve Jobs', 'Walter Isaacson'],
+];
+
+// Self-hosted recordings: public/videos/<key>.mp4 with a <key>.jpg poster,
+// played in the overlay (VideoPlayer in App.jsx). `source` is the performance
+// the solo was transcribed from.
+export const VIDEOS = {
+  'jazzy-minor': {
+    title: 'Jazzy Minor',
+    caption: 'A Synyster Gates solo over “Minor Swing”, transcribed by ear. 2019.',
+    source: 'https://www.youtube.com/watch?v=GhhdhqH1aLE',
+  },
+  'timeless-melody': {
+    title: 'Timeless Melody',
+    caption: 'A Synyster Gates solo, transcribed by ear. 2019.',
+    source: 'https://www.youtube.com/watch?v=9lJZn8_hAJI&t=208s',
+  },
+};
+
+const MUSIC = [
+  ['jazzy-minor', ' — gypsy jazz over “Minor Swing” · '],
+  ['timeless-melody', ' — an electric lead over clean rhythm · '],
 ];
 
 export const VIEWS = {
@@ -37,6 +58,26 @@ export const VIEWS = {
       ],
     },
     { type: 'p', parts: [{ text: 'Currently working on something new.' }] },
+  ],
+  music: [
+    {
+      type: 'p',
+      parts: [
+        {
+          text:
+            'Two solos Synyster Gates played once, while teaching, and never released. ' +
+            'There were no tabs for either, so I transcribed them by ear. Recorded in 2019.',
+        },
+      ],
+    },
+    ...MUSIC.map(([video, note]) => ({
+      type: 'li',
+      parts: [
+        { text: VIDEOS[video].title, video },
+        { text: note, muted: true },
+        { text: 'original', href: VIDEOS[video].source },
+      ],
+    })),
   ],
   bookshelf: [
     { type: 'p', parts: [{ text: 'Some books that have influenced me over the years:' }] },

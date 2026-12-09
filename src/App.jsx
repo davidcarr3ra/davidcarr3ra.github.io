@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import './App.css';
-import { VIEWS } from './content.js';
+import { VIDEOS, VIEWS } from './content.js';
 import { TypedView, useTypeOnce, useTypewriter } from './Typewriter.jsx';
 import {
   PHONE_MAX_WIDTH,
@@ -38,11 +38,12 @@ const RESUME_URL =
 
 const NAV = [
   { key: 'about', label: 'About' },
+  { key: 'music', label: 'Music' },
   { key: 'bookshelf', label: 'Bookshelf' },
 ];
 
 // Single-screen site: the sphere fills the viewport and the copy panel types in
-// the current view. The view lives in the URL path (/about, /bookshelf; / is
+// the current view. The view lives in the URL path (/about, /music, /bookshelf; / is
 // just the name and sphere), switched with the History API so the page never
 // reloads. The build writes a copy of index.html per view (about.html, which
 // GitHub Pages serves for /about) plus 404.html for anything else
@@ -195,6 +196,46 @@ function TypedName({ ready }) {
   );
 }
 
+// A recording from the Music view, played over the page in a modal <dialog>
+// (which brings Esc-to-close and focus handling); a click on the backdrop
+// closes it too. The file only starts loading once this mounts.
+function VideoPlayer({ id, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    if (!dialog.current.open) dialog.current.showModal();
+  }, []);
+  const { title, caption } = VIDEOS[id];
+  return (
+    <dialog
+      ref={dialog}
+      className="player"
+      aria-label={title}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <figure>
+        <video
+          src={`/videos/${id}.mp4`}
+          poster={`/videos/${id}.jpg`}
+          controls
+          autoPlay
+          playsInline
+        />
+        <figcaption>
+          <span>
+            {title} <span className="muted">— {caption}</span>
+          </span>
+          <button type="button" onClick={onClose}>
+            Close
+          </button>
+        </figcaption>
+      </figure>
+    </dialog>
+  );
+}
+
 const SOCIALS = [
   { label: 'X', href: 'https://twitter.com/davidcarr3ra' },
   { label: 'GitHub', href: 'https://github.com/davidcarr3ra' },
@@ -210,6 +251,8 @@ export default function App() {
   const tuneVersion = useSyncExternalStore(subscribeTune, getTuneVersion); // re-render on tuning
   const panel = useRef(null);
   const sphereTop = useSphereTop(panel, typed.view, isPhone, tuneVersion);
+  const [playing, setPlaying] = useState(null); // a VIDEOS key while the player is open
+  useEffect(() => setPlaying(null), [view]); // leaving the view (back button) closes it
 
   return (
     <>
@@ -259,7 +302,7 @@ export default function App() {
               <TypedView view={typed.view} chars={Infinity} caret={false} />
             </div>
             <div className="panel-text">
-              <TypedView {...typed} />
+              <TypedView {...typed} onPlay={setPlaying} />
             </div>
           </main>
           <div className="spacer" style={{ flexGrow: 1 - tune.textBias }} />
@@ -273,6 +316,8 @@ export default function App() {
           ))}
         </footer>
       </div>
+
+      {playing && <VideoPlayer key={playing} id={playing} onClose={() => setPlaying(null)} />}
 
       {DevTuner && (
         <Suspense fallback={null}>

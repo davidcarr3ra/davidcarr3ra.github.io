@@ -43,14 +43,21 @@ export const VIEWS = {
         { text: 'PG&E', href: 'https://www.palantir.com/impact/partner-in-crises/' },
         { text: ', and ' },
         { text: 'Hyundai', href: 'https://www.youtube.com/watch?v=ydUdlXftKXI' },
+        { text: ', among others.' },
+      ],
+    },
+    {
+      type: 'p',
+      parts: [
         {
           text:
-            ', among others. He holds a B.S. in Computer Science with a concentration in ' +
-            'Artificial Intelligence from Columbia University.',
+            'Previously, he worked on low-latency data pipelines at Bloomberg’s Derivatives ' +
+            'Pricing Platform and machine learning for quantitative finance. He holds a B.S. ' +
+            'in Computer Science with a concentration in Artificial Intelligence from ' +
+            'Columbia University.',
         },
       ],
     },
-    { type: 'p', parts: [{ text: 'Currently working on something new.' }] },
   ],
   music: [
     { type: 'p', parts: [{ text: 'Music has been a constant since I was a kid.' }] },

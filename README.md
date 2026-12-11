@@ -23,7 +23,7 @@ npm run deploy    # build and publish dist/ to GitHub Pages
 ```
 src/App.jsx                      overlay: name, nav, copy panel, socials
 src/App.css                      all styles (palette + responsive rules)
-src/content.js                   copy for each view (About, Bookshelf)
+src/content.js                   copy for each view (About, Music, Bookshelf)
 src/Typewriter.jsx               typed view transitions
 src/Components/Scene/Scene.jsx   the particle sphere (lazy-loaded chunk)
 src/Components/Scene/layout.js   sphere size/placement, shared with the overlay
@@ -31,7 +31,7 @@ src/DevTuner.jsx                 dev-only sliders for the layout values
 src/Components/Projects/         deprecated; kept for re-enable, not rendered
 ```
 
-Views are opened by the URL path (`/about`, `/bookshelf`; `/` shows just the
+Views are opened by the URL path (`/about`, `/music`, `/bookshelf`; `/` shows just the
 name and sphere), switched with the History API so the page never reloads, and
 the back button works. GitHub Pages has no rewrites, but it serves `about.html`
 for `/about`, so the build writes a copy of `index.html` per view (plus
@@ -41,6 +41,13 @@ and types the new copy in; to edit the copy, change `content.js`. The name at th
 top types itself in the same way on page load (`TypedName` in `App.jsx`); its
 speed and delay are `nameCps` / `nameDelay` in `TUNE_DEFAULTS`, with sliders and
 a Replay button in the dev panel.
+
+The Music view lists two guitar recordings. Each line opens its video in a
+modal player over the page (`VideoPlayer` in `App.jsx`), whose caption links to
+the performance it was transcribed from; the files are
+self-hosted in `public/videos/` (`<key>.mp4` plus a `<key>.jpg` poster, 720p
+H.264) and listed in `VIDEOS` in `content.js`. Nothing is fetched until a title
+is clicked.
 
 The sphere is ~14k points spread uniformly over a sphere's surface. It uses
 dark points with normal blending (Unfold's additive blending washes out on this

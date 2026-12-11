@@ -229,7 +229,7 @@ function VideoPlayer({ id, onClose }) {
           <span>
             {label}{' '}
             <span className="muted">
-              — transcribed by ear from Synyster Gates’s{' '}
+              ·{' '}
               {/* opens in a new tab: pause ours so the two don't play at once */}
               <a
                 href={source}
@@ -239,7 +239,6 @@ function VideoPlayer({ id, onClose }) {
               >
                 original
               </a>
-              . 2019.
             </span>
           </span>
           <button type="button" onClick={onClose}>

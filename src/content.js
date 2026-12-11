@@ -52,7 +52,7 @@ export const VIEWS = {
         {
           text:
             'Music has been a constant since I was a kid. I play guitar and piano, and have ' +
-            'been influenced by Synyster Gates, Chopin, and Tale of Us, among many others.',
+            'been deeply influenced by Synyster Gates, Chopin, and Tale of Us, among many others.',
         },
       ],
     },

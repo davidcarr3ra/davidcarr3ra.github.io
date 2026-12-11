@@ -33,6 +33,7 @@ const Scene = lazy(() => import('./Components/Scene/Scene.jsx'));
 // layout sliders for local tuning; never part of the production build
 const DevTuner = import.meta.env.DEV ? lazy(() => import('./DevTuner.jsx')) : null;
 
+// not linked at the moment (the nav's Résumé link is hidden); kept for re-enable
 const RESUME_URL =
   'https://drive.google.com/file/d/1YU0IWb3xLywHCHGLs0YSm47iU9_CeCOF/view';
 
@@ -299,9 +300,10 @@ export default function App() {
                 {label}
               </a>
             ))}
+            {/* Résumé link hidden (2026-12-11); to bring it back:
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
               Résumé
-            </a>
+            </a> */}
           </nav>
 
           {/* the spacers split the free room above and below the copy by

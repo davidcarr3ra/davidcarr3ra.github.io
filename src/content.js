@@ -1,7 +1,7 @@
 // Copy for each view, as plain data so the typewriter (Typewriter.jsx) can type
 // and delete it character by character. A view is a list of blocks; each block
 // is a paragraph ('p') or list item ('li') made of text parts; a part can be
-// muted, a link (href), or a video (a VIDEOS key; opens the player overlay).
+// muted or a link (href).
 
 const BOOKS = [
   ['Antifragile', 'Nassim Taleb'],
@@ -12,20 +12,6 @@ const BOOKS = [
   ['The Alchemist', 'Paulo Coelho'],
   ['Steve Jobs', 'Walter Isaacson'],
 ];
-
-// Self-hosted recordings: public/videos/<key>.mp4 with a <key>.jpg poster,
-// played in the overlay (VideoPlayer in App.jsx). `source` is the performance
-// the solo was transcribed from, linked from the player's caption.
-export const VIDEOS = {
-  'jazzy-minor': {
-    label: 'Gypsy jazz solo over “Minor Swing”',
-    source: 'https://www.youtube.com/watch?v=GhhdhqH1aLE',
-  },
-  'timeless-melody': {
-    label: 'Melodic solo over a clean rhythm part',
-    source: 'https://www.youtube.com/watch?v=9lJZn8_hAJI&t=208s',
-  },
-};
 
 export const VIEWS = {
   about: [
@@ -60,22 +46,24 @@ export const VIEWS = {
     },
   ],
   music: [
-    { type: 'p', parts: [{ text: 'Music has been a constant since I was a kid.' }] },
     {
       type: 'p',
       parts: [
         {
           text:
-            'Below are two recordings from 2019. They are covers of two solos Synyster Gates ' +
-            'played once while teaching. There were no tabs for either, so I transcribed ' +
-            'them by ear.',
+            'Music has been a constant since I was a kid. I play guitar and piano, and have ' +
+            'been influenced by Synyster Gates, Chopin, and Tale of Us, among many others.',
         },
       ],
     },
-    ...Object.entries(VIDEOS).map(([video, { label }]) => ({
-      type: 'li',
-      parts: [{ text: label, video }],
-    })),
+    {
+      type: 'p',
+      parts: [
+        { text: 'A few recordings are on ' },
+        { text: 'YouTube', href: 'https://www.youtube.com/@davidcarr3ra' },
+        { text: ', including two Synyster Gates solos I transcribed by ear.' },
+      ],
+    },
   ],
   bookshelf: [
     { type: 'p', parts: [{ text: 'Some books that have influenced me over the years:' }] },

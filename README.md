@@ -42,13 +42,6 @@ top types itself in the same way on page load (`TypedName` in `App.jsx`); its
 speed and delay are `nameCps` / `nameDelay` in `TUNE_DEFAULTS`, with sliders and
 a Replay button in the dev panel.
 
-The Music view lists two guitar recordings. Each line opens its video in a
-modal player over the page (`VideoPlayer` in `App.jsx`), whose caption links to
-the performance it was transcribed from; the files are
-self-hosted in `public/videos/` (`<key>.mp4` plus a `<key>.jpg` poster, 720p
-H.264) and listed in `VIDEOS` in `content.js`. Nothing is fetched until a title
-is clicked.
-
 The sphere is ~14k points spread uniformly over a sphere's surface. It uses
 dark points with normal blending (Unfold's additive blending washes out on this
 light background). Its look is tuned by the `params` object at the top of

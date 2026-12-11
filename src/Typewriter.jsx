@@ -102,8 +102,7 @@ export function useTypeOnce(text, cps, delay = 0, replay = 0, enabled = true) {
 }
 
 // Render the first `chars` characters of a view, with the caret at the end.
-// A video part is a link to its file that calls onPlay(key) on a plain click.
-export function TypedView({ view, chars, caret, onPlay }) {
+export function TypedView({ view, chars, caret }) {
   if (!view) return null;
   const out = [];
   let items = [];
@@ -124,21 +123,6 @@ export function TypedView({ view, chars, caret, onPlay }) {
       const text = part.text.slice(0, Math.max(0, budget));
       budget -= part.text.length;
       if (!text) return null;
-      if (part.video) {
-        return (
-          <a
-            key={j}
-            href={`/videos/${part.video}.mp4`}
-            onClick={(e) => {
-              if (!onPlay || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-              e.preventDefault();
-              onPlay(part.video);
-            }}
-          >
-            {text}
-          </a>
-        );
-      }
       if (part.href) {
         return (
           <a key={j} href={part.href} target="_blank" rel="noopener noreferrer">

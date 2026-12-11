@@ -51,7 +51,7 @@ export const VIEWS = {
       parts: [
         {
           text:
-            'Previously, he worked on low-latency data pipelines at Bloomberg’s Derivatives ' +
+            'Previously, he worked on low-latency data pipelines for Bloomberg’s Derivatives ' +
             'Pricing Platform and machine learning for quantitative finance. He holds a B.S. ' +
             'in Computer Science with a concentration in Artificial Intelligence from ' +
             'Columbia University.',

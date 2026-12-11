@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import './App.css';
-import { VIDEO_CREDIT, VIDEOS, VIEWS } from './content.js';
+import { VIDEOS, VIEWS } from './content.js';
 import { TypedView, useTypeOnce, useTypewriter } from './Typewriter.jsx';
 import {
   PHONE_MAX_WIDTH,
@@ -204,7 +204,8 @@ function VideoPlayer({ id, onClose }) {
   useEffect(() => {
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
-  const { label } = VIDEOS[id];
+  const video = useRef(null);
+  const { label, source } = VIDEOS[id];
   return (
     <dialog
       ref={dialog}
@@ -217,6 +218,7 @@ function VideoPlayer({ id, onClose }) {
     >
       <figure>
         <video
+          ref={video}
           src={`/videos/${id}.mp4`}
           poster={`/videos/${id}.jpg`}
           controls
@@ -225,7 +227,20 @@ function VideoPlayer({ id, onClose }) {
         />
         <figcaption>
           <span>
-            {label} <span className="muted">— {VIDEO_CREDIT}</span>
+            {label}{' '}
+            <span className="muted">
+              — transcribed by ear from Synyster Gates’s{' '}
+              {/* opens in a new tab: pause ours so the two don't play at once */}
+              <a
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => video.current.pause()}
+              >
+                original
+              </a>
+              . 2019.
+            </span>
           </span>
           <button type="button" onClick={onClose}>
             Close

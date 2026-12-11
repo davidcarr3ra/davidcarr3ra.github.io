@@ -141,13 +141,7 @@ export function TypedView({ view, chars, caret, onPlay }) {
       }
       if (part.href) {
         return (
-          <a
-            key={j}
-            className={part.muted ? 'muted' : undefined}
-            href={part.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a key={j} href={part.href} target="_blank" rel="noopener noreferrer">
             {text}
           </a>
         );

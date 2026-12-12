@@ -49,7 +49,9 @@ light background). Its look is tuned by the `params` object at the top of
 to make room for the copy, which centres itself between the name and the
 sphere's top edge (both read the numbers in `layout.js`). If the copy is too
 tall for that room (short screens, the Bookshelf list) the sphere drops just
-far enough to clear it.
+far enough to clear it. If the screen is too short to fit the copy, the sphere
+and the footer at all (a phone on its side), the page grows taller than the
+screen and scrolls instead.
 
 Under the cursor the sphere's points lift and slide apart (a vertex-shader
 effect driven by an analytic ray–sphere hit; touch counts only while pressed).

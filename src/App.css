@@ -46,7 +46,7 @@ body {
   letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow: hidden; /* the canvas fills the viewport; nothing scrolls */
+  overflow: hidden; /* the canvas fills the viewport; nothing scrolls (but see html.tall) */
 }
 
 a {
@@ -90,6 +90,19 @@ a:focus-visible {
 }
 .overlay a {
   pointer-events: auto;
+}
+
+/* A viewport too short to stack the copy, the sphere and the footer (a phone on
+   its side): the stage, canvas and overlay alike, becomes --stage-h tall and
+   the page scrolls instead (set from App.jsx, useStage). */
+html.tall body {
+  overflow-y: auto;
+}
+html.tall .scene,
+html.tall .overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--stage-h);
 }
 
 /* everything above the lowered sphere: the name, the nav (on narrow screens)

@@ -113,28 +113,49 @@ function useMediaQuery(query) {
   return matches;
 }
 
-// Where the open-view sphere's top edge goes, as a fraction of the viewport
+// Where the open-view sphere's top edge goes, as a fraction of the stage
 // height: the tuned spot, or lower if the copy wouldn't fit above it (short
 // screens, long views), so the copy never overlaps the sphere.
-function useSphereTop(panel, view, isPhone, tuneVersion) {
+//
+// The stage is normally the viewport. If the viewport is too short to hold the
+// copy, the sphere and the footer one under the other (a phone on its side, a
+// very small phone), the stage grows past it and the page scrolls: `stageHeight`
+// is then its height in px, otherwise null.
+function useStage(panel, view, isPhone, tuneVersion) {
   const tunedTop = loweredCenter(isPhone) - loweredRadius(isPhone);
-  const [fitTop, setFitTop] = useState(0);
+  const [fit, setFit] = useState({ top: 0, stageHeight: null });
   useLayoutEffect(() => {
     const measure = () => {
       const el = panel.current;
-      if (!el || !view) return setFitTop(0);
+      if (!el || !view) return setFit({ top: 0, stageHeight: null });
       // the panel's height doesn't depend on the sphere, and neither does
       // what sits above it, so this can't feed back into itself
-      const above = el.parentElement.querySelector(window.innerWidth <= 1051 ? '.nav' : '.top');
-      const gap = parseFloat(getComputedStyle(el).getPropertyValue('--gap-y')) || 0;
-      const needed = above.getBoundingClientRect().bottom + 2 * gap + el.offsetHeight;
-      setFitTop(needed / window.innerHeight);
+      const upper = el.parentElement;
+      const above = upper.querySelector(window.innerWidth <= 1051 ? '.nav' : '.top');
+      const footer = upper.parentElement.querySelector('.bottom');
+      const css = getComputedStyle(el);
+      const gap = parseFloat(css.getPropertyValue('--gap-y')) || 0;
+      const inset = parseFloat(css.getPropertyValue('--inset-y')) || 0;
+      // px from the top of the stage to the lowest the sphere's top edge can be
+      const needed =
+        above.getBoundingClientRect().bottom + window.scrollY + 2 * gap + el.offsetHeight;
+      // under the sphere: a gap, the footer, the bottom inset
+      const below = gap + footer.offsetHeight + inset;
+      // the sphere's diameter is a fraction of the stage height, so solve
+      // needed + diameter + below <= stage for the stage
+      const minStage = Math.ceil((needed + below) / (1 - 2 * loweredRadius(isPhone)));
+      const tall = minStage > window.innerHeight + 1;
+      const stage = tall ? minStage : window.innerHeight;
+      setFit((prev) => {
+        const next = { top: needed / stage, stageHeight: tall ? minStage : null };
+        return prev.top === next.top && prev.stageHeight === next.stageHeight ? prev : next;
+      });
     };
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [panel, view, isPhone, tuneVersion]);
-  return Math.max(tunedTop, fitTop);
+  return { sphereTop: Math.max(tunedTop, fit.top), stageHeight: fit.stageHeight };
 }
 
 // The name types itself in on page load, like the copy on unfoldlabs.xyz, at
@@ -211,7 +232,15 @@ export default function App() {
   const isPhone = useMediaQuery(`(max-width: ${PHONE_MAX_WIDTH}px)`);
   const tuneVersion = useSyncExternalStore(subscribeTune, getTuneVersion); // re-render on tuning
   const panel = useRef(null);
-  const sphereTop = useSphereTop(panel, typed.view, isPhone, tuneVersion);
+  const { sphereTop, stageHeight } = useStage(panel, typed.view, isPhone, tuneVersion);
+
+  // a stage taller than the viewport: let the page scroll (App.css, html.tall)
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('tall', stageHeight !== null);
+    if (stageHeight === null) root.style.removeProperty('--stage-h');
+    else root.style.setProperty('--stage-h', `${stageHeight}px`);
+  }, [stageHeight]);
 
   return (
     <>

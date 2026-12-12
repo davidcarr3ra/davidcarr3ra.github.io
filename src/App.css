@@ -152,8 +152,8 @@ a:focus-visible {
   gap: 4px;
 }
 /* the copy panel: centred under the name, like Unfold's top-centre copy region.
-   Fixed width, and a hidden full copy stacked under the typed one in the same
-   grid cell, so the box keeps its final size while text types in. While it is
+   Fixed width, and hidden full copies of every view stacked under the typed one
+   in the same grid cell, so the box is the tallest view's size in every view. While it is
    open the sphere eases lower to make room (Scene.jsx). */
 .panel {
   align-self: center;
@@ -167,6 +167,10 @@ a:focus-visible {
 }
 .panel-sizer {
   visibility: hidden;
+  display: grid; /* one hidden copy per view, all in the same cell */
+}
+.panel-sizer > div {
+  grid-area: 1 / 1;
 }
 .panel p + p,
 .panel p + ul {

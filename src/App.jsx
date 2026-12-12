@@ -256,10 +256,15 @@ export default function App() {
           {/* hidden from screen readers only while it types / deletes, so they read
               the settled copy rather than every keystroke */}
           <main ref={panel} className="panel" aria-hidden={typed.caret || typed.view !== view}>
-            {/* invisible full copy of the showing view: holds the panel at its
-                final height so the centred box doesn't drift as text types in */}
+            {/* invisible full copies of every view, stacked: hold the panel at the
+                tallest view's height, so the copy starts at the same spot in every
+                view and the box doesn't drift as text types in */}
             <div className="panel-sizer" aria-hidden="true">
-              <TypedView view={typed.view} chars={Infinity} caret={false} />
+              {Object.keys(VIEWS).map((key) => (
+                <div key={key}>
+                  <TypedView view={key} chars={Infinity} caret={false} />
+                </div>
+              ))}
             </div>
             <div className="panel-text">
               <TypedView {...typed} />

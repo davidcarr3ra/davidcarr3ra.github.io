@@ -144,8 +144,11 @@ function usePointer() {
   useEffect(() => {
     const p = pointer.current;
     const move = (e) => {
-      p.x = (e.clientX / window.innerWidth) * 2 - 1;
-      p.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      // relative to the canvas, which is taller than the viewport and scrolls
+      // with the page on short screens (App.css, html.tall)
+      const box = document.querySelector('.scene').getBoundingClientRect();
+      p.x = ((e.clientX - box.left) / box.width) * 2 - 1;
+      p.y = -((e.clientY - box.top) / box.height) * 2 + 1;
       p.active = e.pointerType !== 'touch' || e.buttons > 0 || e.type === 'pointerdown';
     };
     const end = (e) => {
